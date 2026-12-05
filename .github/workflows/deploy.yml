@@ -1,0 +1,26 @@
+name: Deploy to NFSN
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install sshpass and rsync
+        run: sudo apt-get update && sudo apt-get install -y sshpass rsync
+
+      - name: Sync files to NFSN
+        run: |
+          sshpass -p "${{ secrets.NFSN_PASSWORD }}" \
+          rsync -avz \
+          -e "ssh -o StrictHostKeyChecking=no" \
+          --delete \
+          --exclude '.git/' \
+          --exclude '.github/' \
+          ./ "${{ secrets.NFSN_USERNAME }}"@"${{ secrets.NFSN_HOSTNAME }}":/home/public/
