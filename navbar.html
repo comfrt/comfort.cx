@@ -1,0 +1,113 @@
+<body>
+    
+    <div class="menu-container">
+        <nav>
+            
+            <div class="logo">
+                <a href="#"><img src="./gfx/logo2.png"></a>
+            </div>
+                    <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false"><i class="cp cp-folder"></i></button>
+            <ul class="main-menu">
+                <li><a href="#">Home</a></li>
+                <li>
+                    <a href="#">About  <i class="cp cp-heart"></i> </a>
+                    <div class="dropdown">
+                        <div class="dropdown-menu">
+                        <ul>
+                        <li><a href="#">Webmaster</a></li>
+                            <li><a href="#"></i>GPOY</a></li>
+                        <li><a href="#"></i>Nick</a></li>
+                        <li><a href="#"></i>Quizzes</a></li>
+                        <li><a href="#"></i>Uses</a></li>
+                        <li><a href="#"></i>Wishlist</a></li>
+                        </ul>
+                    </div></div>
+                </li>
+                <li><a href="#">Interests <i class="fa-solid fa-skull"></i> </a>
+                                    <div class="mega-dropdown cols-4" style="display:none;">
+                        <ul class="mega-submenu">
+                        <h5>Websites</h5>
+                                                <li><a href="#"><i class="cp cp-bone">  </i>Link one</a></li>
+                        <li><a href="#"><i class="cp cp-bone">  </i>Link two</a></li>
+                        <li><a href="#"><i class="cp cp-bone">  </i>Link three</a></li>
+                        <li><a href="#"><i class="cp cp-bone">  </i>Link four</a></li>
+                        <li><a href="#"><i class="cp cp-bone">  </i>Link five</a></li>
+                        </ul>
+                        <ul class="mega-submenu">
+                        <h5>Applications</h5>
+                                                <li><a href="#"><i class="cp cp-hedgehog">  </i>Link one</a></li>
+                        <li><a href="#"><i class="cp cp-hedgehog">  </i>Link two</a></li>
+                        <li><a href="#"><i class="cp cp-hedgehog">  </i>Link three</a></li>
+                        <li><a href="#"><i class="cp cp-hedgehog">  </i>Link four</a></li>
+                        <li><a href="#"><i class="cp cp-hedgehog">  </i>Link five</a></li>
+                        </ul>
+                        <ul class="mega-submenu">
+                        <h5>Data</h5>
+                                                <li><a href="#"><i class="cp cp-hedgehog">  </i>Link one</a></li>
+                        <li><a href="#"><i class="cp cp-hedgehog">  </i>Link two</a></li>
+                        <li><a href="#"><i class="cp cp-hedgehog">  </i>Link three</a></li>
+                        <li><a href="#"><i class="cp cp-hedgehog">  </i>Link four</a></li>
+                        <li><a href="#"><i class="cp cp-hedgehog">  </i>Link five</a></li>
+                        </ul>
+                        <ul class="mega-submenu">
+                        <h5>Access</h5>
+                                                <li><a href="#"><i class="cp cp-hedgehog">  </i>Link one</a></li>
+                        <li><a href="#"><i class="cp cp-hedgehog">  </i>Link two</a></li>
+                        <li><a href="#"><i class="cp cp-hedgehog">  </i>Link three</a></li>
+                        <li><a href="#"><i class="cp cp-hedgehog">  </i>Link four</a></li>
+                        <li><a href="#"><i class="cp cp-hedgehog">  </i>Link five</a></li>
+                        </ul>
+                    </div></li>
+                
+                <li><a href="#">Resources <i class="cp cp-heart"></i> </a>
+                                    <div class="mega-dropdown cols-3" style="display:none;">
+                        <ul class="mega-submenu">
+                        <h5>Websites</h5>
+                                                <li><a href="#"><i class="cp cp-bone">  </i>Link one</a></li>
+                        <li><a href="#"><i class="cp cp-bone">  </i>Link two</a></li>
+                        <li><a href="#"><i class="cp cp-bone">  </i>Link three</a></li>
+                        <li><a href="#"><i class="cp cp-bone">  </i>Link four</a></li>
+                        <li><a href="#"><i class="cp cp-bone">  </i>Link five</a></li>
+                        </ul>
+                        <ul class="mega-submenu">
+                        <h5>Applications</h5>
+                                                <li><a href="#"><i class="cp cp-hedgehog">  </i>Link one</a></li>
+                        <li><a href="#"><i class="cp cp-hedgehog">  </i>Link two</a></li>
+                        <li><a href="#"><i class="cp cp-hedgehog">  </i>Link three</a></li>
+                        <li><a href="#"><i class="cp cp-hedgehog">  </i>Link four</a></li>
+                        <li><a href="#"><i class="cp cp-hedgehog">  </i>Link five</a></li>
+                        </ul>
+                        <ul class="mega-submenu">
+                        <h5>Data</h5>
+                                                <li><a href="#"><i class="cp cp-hedgehog">  </i>Link one</a></li>
+                        <li><a href="#"><i class="cp cp-hedgehog">  </i>Link two</a></li>
+                        <li><a href="#"><i class="cp cp-hedgehog">  </i>Link three</a></li>
+                        <li><a href="#"><i class="cp cp-hedgehog">  </i>Link four</a></li>
+                        <li><a href="#"><i class="cp cp-hedgehog">  </i>Link five</a></li>
+                        </ul>
+                    </div></li>
+                <li><a href="#">Sitely</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <script>
+const toggle = document.querySelector('.menu-toggle');
+const menu = document.querySelector('.main-menu');
+
+toggle.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+});
+
+document.querySelectorAll('.main-menu > li').forEach(li => {
+    if (!li.querySelector('.dropdown, .mega-dropdown')) return;
+    li.querySelector(':scope > a').addEventListener('click', e => {
+        if (window.matchMedia('(max-width: 900px)').matches) {
+            e.preventDefault();
+            li.classList.toggle('open');
+        }
+    });
+});
+</script>
+</body>
